@@ -1,0 +1,325 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/bg_clean.png" id="bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/logo.png" id="logo"]
+[ext_resource type="Texture2D" path="res://assets/ui/plate.png" id="plate"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_normal.png" id="btn_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_hover.png" id="btn_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_pressed.png" id="btn_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_disabled.png" id="btn_disabled"]
+
+[sub_resource type="Gradient" id="Grad_fog"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.3, 1, 0.25, 0.5, 0.3, 1, 0.25, 0)
+
+[sub_resource type="GradientTexture2D" id="GradTex_fog"]
+gradient = SubResource("Grad_fog")
+width = 256
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxTexture" id="Plate"]
+texture = ExtResource("plate")
+texture_margin_left = 26.0
+texture_margin_top = 10.0
+texture_margin_right = 26.0
+texture_margin_bottom = 10.0
+content_margin_left = 30.0
+content_margin_top = 4.0
+content_margin_right = 30.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="Btn_normal"]
+texture = ExtResource("btn_normal")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="Btn_hover"]
+texture = ExtResource("btn_hover")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="Btn_pressed"]
+texture = ExtResource("btn_pressed")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="Btn_disabled"]
+texture = ExtResource("btn_disabled")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -38.0
+offset_top = -22.0
+offset_right = 999.0
+offset_bottom = 562.0
+mouse_filter = 2
+texture = ExtResource("bg")
+expand_mode = 1
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.22)
+
+[node name="FogBackA" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 0
+offset_left = 100.0
+offset_top = 360.0
+offset_right = 740.0
+offset_bottom = 560.0
+mouse_filter = 2
+texture = SubResource("GradTex_fog")
+expand_mode = 1
+metadata/speed = 0.25
+metadata/phase = 1.0
+metadata/amp = 100.0
+
+[node name="FogBackB" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 0
+offset_left = 520.0
+offset_top = 395.0
+offset_right = 1080.0
+offset_bottom = 575.0
+mouse_filter = 2
+texture = SubResource("GradTex_fog")
+expand_mode = 1
+metadata/speed = 0.3
+metadata/phase = 3.3
+metadata/amp = 80.0
+
+[node name="FogFrontA" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.9)
+layout_mode = 0
+offset_left = -60.0
+offset_top = 450.0
+offset_right = 560.0
+offset_bottom = 620.0
+mouse_filter = 2
+texture = SubResource("GradTex_fog")
+expand_mode = 1
+metadata/speed = 0.35
+metadata/phase = 0.5
+metadata/amp = 90.0
+
+[node name="FogFrontB" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.9)
+layout_mode = 0
+offset_left = 380.0
+offset_top = 470.0
+offset_right = 1080.0
+offset_bottom = 620.0
+mouse_filter = 2
+texture = SubResource("GradTex_fog")
+expand_mode = 1
+metadata/speed = 0.45
+metadata/phase = 2.1
+metadata/amp = 70.0
+
+[node name="Embers" type="CPUParticles2D" parent="."]
+position = Vector2(480, -10)
+amount = 55
+lifetime = 8.0
+preprocess = 8.0
+emission_shape = 3
+emission_rect_extents = Vector2(480, 4)
+direction = Vector2(0.15, 1)
+spread = 25.0
+gravity = Vector2(0, 10)
+initial_velocity_min = 15.0
+initial_velocity_max = 45.0
+scale_amount_min = 1.5
+scale_amount_max = 3.5
+color = Color(0.65, 1, 0.4, 0.55)
+
+[node name="Logo" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 14.0
+offset_right = 760.0
+offset_bottom = 138.0
+pivot_offset = Vector2(280, 62)
+mouse_filter = 2
+texture = ExtResource("logo")
+expand_mode = 1
+
+[node name="StatsPlate" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 140.0
+offset_right = 670.0
+offset_bottom = 182.0
+theme_override_styles/panel = SubResource("Plate")
+
+[node name="StatsLabel" type="Label" parent="StatsPlate"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.918, 0.8, 0.565, 1)
+theme_override_colors/font_outline_color = Color(0.231, 0.145, 0.063, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 22
+text = "BEST 0 m     COINS 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 196.0
+offset_right = 630.0
+offset_bottom = 262.0
+pivot_offset = Vector2(150, 33)
+theme_override_colors/font_color = Color(0.902, 0.878, 0.784, 1)
+theme_override_colors/font_pressed_color = Color(0.784, 1, 0.627, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.043, 0.059, 0.047, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("Btn_hover")
+theme_override_styles/hover = SubResource("Btn_hover")
+theme_override_styles/pressed = SubResource("Btn_pressed")
+theme_override_styles/disabled = SubResource("Btn_disabled")
+theme_override_styles/focus = SubResource("Empty")
+text = "PLAY"
+
+[node name="ShopButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 278.0
+offset_right = 470.0
+offset_bottom = 332.0
+theme_override_colors/font_color = Color(0.902, 0.878, 0.784, 1)
+theme_override_colors/font_pressed_color = Color(0.784, 1, 0.627, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.043, 0.059, 0.047, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Btn_normal")
+theme_override_styles/hover = SubResource("Btn_hover")
+theme_override_styles/pressed = SubResource("Btn_pressed")
+theme_override_styles/disabled = SubResource("Btn_disabled")
+theme_override_styles/focus = SubResource("Empty")
+text = "SHOP"
+
+[node name="MissionsButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 490.0
+offset_top = 278.0
+offset_right = 640.0
+offset_bottom = 332.0
+theme_override_colors/font_color = Color(0.902, 0.878, 0.784, 1)
+theme_override_colors/font_pressed_color = Color(0.784, 1, 0.627, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.043, 0.059, 0.047, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Btn_normal")
+theme_override_styles/hover = SubResource("Btn_hover")
+theme_override_styles/pressed = SubResource("Btn_pressed")
+theme_override_styles/disabled = SubResource("Btn_disabled")
+theme_override_styles/focus = SubResource("Empty")
+text = "MISSIONS"
+
+[node name="SettingsButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 342.0
+offset_right = 470.0
+offset_bottom = 396.0
+theme_override_colors/font_color = Color(0.902, 0.878, 0.784, 1)
+theme_override_colors/font_pressed_color = Color(0.784, 1, 0.627, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.043, 0.059, 0.047, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Btn_normal")
+theme_override_styles/hover = SubResource("Btn_hover")
+theme_override_styles/pressed = SubResource("Btn_pressed")
+theme_override_styles/disabled = SubResource("Btn_disabled")
+theme_override_styles/focus = SubResource("Empty")
+text = "SETTINGS"
+
+[node name="QuitButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 490.0
+offset_top = 342.0
+offset_right = 640.0
+offset_bottom = 396.0
+theme_override_colors/font_color = Color(0.902, 0.878, 0.784, 1)
+theme_override_colors/font_pressed_color = Color(0.784, 1, 0.627, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.043, 0.059, 0.047, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Btn_normal")
+theme_override_styles/hover = SubResource("Btn_hover")
+theme_override_styles/pressed = SubResource("Btn_pressed")
+theme_override_styles/disabled = SubResource("Btn_disabled")
+theme_override_styles/focus = SubResource("Empty")
+text = "QUIT"
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 0
+offset_top = 410.0
+offset_right = 960.0
+offset_bottom = 430.0
+theme_override_colors/font_color = Color(0.604, 0.659, 0.635, 1)
+theme_override_font_sizes/font_size = 14
+text = "ENTER / SPACE to play"
+horizontal_alignment = 1
+
+[node name="Flash" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.8, 1, 0.9, 0)

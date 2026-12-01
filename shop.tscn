@@ -1,0 +1,185 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/shop.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/bg_clean.png" id="bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/plate.png" id="plate"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_normal.png" id="btn_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_hover.png" id="btn_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_pressed.png" id="btn_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_disabled.png" id="btn_disabled"]
+
+[sub_resource type="StyleBoxTexture" id="Plate"]
+texture = ExtResource("plate")
+texture_margin_left = 26.0
+texture_margin_top = 10.0
+texture_margin_right = 26.0
+texture_margin_bottom = 10.0
+content_margin_left = 30.0
+content_margin_top = 4.0
+content_margin_right = 30.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="Steel"]
+bg_color = Color(0.149, 0.216, 0.224, 1)
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.337, 0.416, 0.424, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_size = 14
+
+[sub_resource type="StyleBoxTexture" id="Btn_normal"]
+texture = ExtResource("btn_normal")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="Btn_hover"]
+texture = ExtResource("btn_hover")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="Btn_pressed"]
+texture = ExtResource("btn_pressed")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="Btn_disabled"]
+texture = ExtResource("btn_disabled")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[node name="Shop" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 110
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 110
+theme_override_constants/margin_bottom = 12
+
+[node name="Outer" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="PanelContainer" parent="Margin/Outer"]
+custom_minimum_size = Vector2(360, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("Plate")
+
+[node name="TitleLabel" type="Label" parent="Margin/Outer/Title"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.965, 0.89, 0.682, 1)
+theme_override_colors/font_outline_color = Color(0.231, 0.145, 0.063, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 30
+text = "SHOP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoinsLabel" type="Label" parent="Margin/Outer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.827, 0.302, 1)
+theme_override_font_sizes/font_size = 22
+text = "Coins: 0"
+horizontal_alignment = 1
+
+[node name="Panel" type="PanelContainer" parent="Margin/Outer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("Steel")
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Outer/Panel"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Content" type="VBoxContainer" parent="Margin/Outer/Panel/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="BackButton" type="Button" parent="Margin/Outer"]
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.902, 0.878, 0.784, 1)
+theme_override_colors/font_pressed_color = Color(0.784, 1, 0.627, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.043, 0.059, 0.047, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Btn_normal")
+theme_override_styles/hover = SubResource("Btn_hover")
+theme_override_styles/pressed = SubResource("Btn_pressed")
+theme_override_styles/disabled = SubResource("Btn_disabled")
+theme_override_styles/focus = SubResource("Empty")
+text = "Back"
