@@ -1,0 +1,18 @@
+# Godot 4 editor cache / imported resources
+.godot/
+
+# Godot export configs
+export.cfg
+export_presets.cfg
+
+# Exported builds (not source)
+build/
+export/
+dist/
+*.exe
+*.pck
+*.zip
+
+# OS junk
+.DS_Store
+Thumbs.db
