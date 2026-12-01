@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/thing.gd" id="1"]
+
+[node name="BoxBurst" type="Node2D"]
+script = ExtResource("1")
+kind = "burst"
+passive = true
+wsize = Vector2(10, 10)
+h = 60.0

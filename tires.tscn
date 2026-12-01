@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/thing.gd" id="1"]
+
+[node name="Tires" type="Node2D"]
+script = ExtResource("1")
+kind = "rock"
+variant = 1
+wsize = Vector2(90, 50)
+h = 55.0
