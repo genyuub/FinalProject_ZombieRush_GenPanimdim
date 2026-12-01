@@ -1,0 +1,223 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/options_popup.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/plate.png" id="plate"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_normal.png" id="btn_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_hover.png" id="btn_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_pressed.png" id="btn_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_disabled.png" id="btn_disabled"]
+
+[sub_resource type="StyleBoxTexture" id="Plate"]
+texture = ExtResource("plate")
+texture_margin_left = 26.0
+texture_margin_top = 10.0
+texture_margin_right = 26.0
+texture_margin_bottom = 10.0
+content_margin_left = 30.0
+content_margin_top = 4.0
+content_margin_right = 30.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="Steel"]
+bg_color = Color(0.149, 0.216, 0.224, 1)
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.337, 0.416, 0.424, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_size = 14
+
+[sub_resource type="StyleBoxTexture" id="Btn_normal"]
+texture = ExtResource("btn_normal")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="Btn_hover"]
+texture = ExtResource("btn_hover")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="Btn_pressed"]
+texture = ExtResource("btn_pressed")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="Btn_disabled"]
+texture = ExtResource("btn_disabled")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[node name="SettingsPopup" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+process_mode = 3
+script = ExtResource("script")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Steel")
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="PanelContainer" parent="Center/Panel/VBox"]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("Plate")
+
+[node name="TitleLabel" type="Label" parent="Center/Panel/VBox/Title"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.965, 0.89, 0.682, 1)
+theme_override_colors/font_outline_color = Color(0.231, 0.145, 0.063, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 30
+text = "SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicRow" type="HBoxContainer" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Center/Panel/VBox/MusicRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.902, 0.878, 0.784, 1)
+theme_override_font_sizes/font_size = 20
+text = "Music"
+
+[node name="Slider" type="HSlider" parent="Center/Panel/VBox/MusicRow"]
+custom_minimum_size = Vector2(200, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.7
+
+[node name="SfxRow" type="HBoxContainer" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Center/Panel/VBox/SfxRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.902, 0.878, 0.784, 1)
+theme_override_font_sizes/font_size = 20
+text = "Sound FX"
+
+[node name="Slider" type="HSlider" parent="Center/Panel/VBox/SfxRow"]
+custom_minimum_size = Vector2(200, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.7
+
+[node name="FullscreenCheck" type="CheckButton" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.902, 0.878, 0.784, 1)
+theme_override_font_sizes/font_size = 20
+text = "Fullscreen"
+
+[node name="ShakeCheck" type="CheckButton" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.902, 0.878, 0.784, 1)
+theme_override_font_sizes/font_size = 20
+text = "Screen shake"
+
+[node name="VibrateCheck" type="CheckButton" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.902, 0.878, 0.784, 1)
+theme_override_font_sizes/font_size = 20
+text = "Vibration (mobile)"
+
+[node name="FlatCheck" type="CheckButton" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.902, 0.878, 0.784, 1)
+theme_override_font_sizes/font_size = 20
+text = "Flat 2D view (off = 3D perspective)"
+
+[node name="HelpLabel" type="Label" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.722, 0.769, 0.745, 1)
+theme_override_font_sizes/font_size = 14
+text = "Left/Right: lane   Up/Space: jump   Down/S: slide\nTouch: swipe    Esc / P: pause"
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="Center/Panel/VBox"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.902, 0.878, 0.784, 1)
+theme_override_colors/font_pressed_color = Color(0.784, 1, 0.627, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.043, 0.059, 0.047, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Btn_normal")
+theme_override_styles/hover = SubResource("Btn_hover")
+theme_override_styles/pressed = SubResource("Btn_pressed")
+theme_override_styles/disabled = SubResource("Btn_disabled")
+theme_override_styles/focus = SubResource("Empty")
+text = "Back"
